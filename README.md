@@ -1,0 +1,2 @@
+# kabusapi-auto-login-template
+kabuステーションAPIに自動ログインできるdevcontainer環境
