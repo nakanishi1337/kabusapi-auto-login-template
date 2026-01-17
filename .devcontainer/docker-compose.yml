@@ -1,0 +1,6 @@
+services:
+  trade:
+    volumes:
+      - ./..:/workspaces:cached
+    command: sleep infinity
+ 

@@ -1,0 +1,19 @@
+{
+	"name": "trade-devcontainer",
+	"dockerComposeFile": [
+		"../docker/docker-compose.yml",
+		"docker-compose.yml"
+	],
+	"service": "trade",
+	"workspaceFolder": "/workspaces/",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+			],
+			"settings": {
+				"python.defaultInterpreterPath": "/opt/venv/bin/python"
+			}
+		}
+	}
+}

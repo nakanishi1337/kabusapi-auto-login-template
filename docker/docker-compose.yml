@@ -1,0 +1,38 @@
+services:
+
+  onetime_password:
+    build:
+      context: ..
+      dockerfile: ./docker/onetime_password/Dockerfile
+    ports:
+      - "8080:8080"
+    network_mode: host
+    volumes:
+      - ./../scripts:/app/scripts
+      - ./../secrets:/app/secrets
+    tty: true
+    env_file: ./../.env
+
+  kabu-proxy:
+    build:
+      context: ..
+      dockerfile: ./docker/proxy/Dockerfile
+    network_mode: host
+
+  trade:
+    build:
+      context: ..
+      dockerfile: ./docker/trade/Dockerfile
+    network_mode: host
+    hostname: finance-trade
+    volumes:
+      - ./..:/workspaces
+    tty: true
+    working_dir: /workspaces
+    environment:
+      - KABUSTATION_BASE_URL=http://localhost:28080/kabusapi
+      - BaseDir=/workspaces/
+      - PYTHONPATH=/workspaces/src
+    depends_on:
+      - kabu-proxy
+    user: ubuntu
