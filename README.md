@@ -3,10 +3,8 @@
 - Kabuステーションの起動を自動化するテンプレートです
 - ユーザ名、パスワード入力、二段階要素認証を自動で行います
 - Kabuステーションは毎朝再起動する必要がありますが、この環境を利用すれば手動で再起動する必要がなくなります。
-
 - DockerコンテナからAPIを利用する想定です
 - devcontaienr環境も用意しています
-
 - 動作は保証しませんので自己責任でご自由にお使いください
 
 # 仕組み
@@ -94,17 +92,17 @@ Kabuステーションの起動、パスワード入力、ワンタイムパス�
 もしdevcontainerを使用したくない場合は、下記コマンドでもコンテナを起動できます。
 1. コンテナのビルドと起動を行います。
 
-  ```bash
-  # WSLで実行（コンテナのビルドと起動）
-  docker compose -f docker/docker-compose.yml up --build
-  ```
+   ```bash
+    # WSLで実行（コンテナのビルドと起動）
+    docker compose -f docker/docker-compose.yml up --build
+    ```
 
-2. テストを実行します
+3. テストを実行します
 
-  ```bash
-  # WSLで実行（テスト実行）
-  docker compose -f docker/docker-compose.yml exec trade pytest -s -vv test/test_kabustation.py
-  ```
+    ```bash
+    # WSLで実行（テスト実行）
+    docker compose -f docker/docker-compose.yml exec trade pytest -s -vv test/test_kabustation.py
+    ```
 
 # 取引の自動化
 指定した時間に、Kabuステーションの起動と取引プログラム実行が行われるようにします。  
